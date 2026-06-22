@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Girish Sarvadkar | Finance Analyst</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0D1F3C;
+      --navy2:  #152A50;
+      --teal:   #1A7F7A;
+      --teal2:  #22A699;
+      --gold:   #C9A84C;
+      --off:    #F4F7FA;
+      --text:   #1A1A2E;
+      --muted:  #5A6880;
+      --white:  #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,31,60,0.97);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 2rem; height: 56px;
+      backdrop-filter: blur(8px);
+    }
+    .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--teal2); font-size: 0.9rem; letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal2); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 80px 2rem 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(26,127,122,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* Signature element: vertical gold rule with ticker-like label */
+    .hero-ticker {
+      position: absolute; right: 3rem; top: 50%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0.18;
+    }
+    .hero-ticker .rule { width: 1px; height: 120px; background: var(--gold); }
+    .hero-ticker .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; color: var(--gold); letter-spacing: 0.12em;
+      writing-mode: vertical-rl; text-orientation: mixed;
+    }
+
+    .hero-inner { max-width: 800px; }
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--teal2);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.1; margin-bottom: 0.5rem;
+    }
+    .hero h1 span { color: var(--teal2); }
+    .hero-tagline {
+      font-size: 1rem; color: rgba(255,255,255,0.65);
+      font-weight: 300; margin-bottom: 2rem; max-width: 520px;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem; color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.75rem;
+      border-radius: 4px; font-weight: 600; font-size: 0.85rem;
+      text-decoration: none; letter-spacing: 0.03em; transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal2); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { border-color: var(--teal2); color: var(--teal2); }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--teal);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 2.5rem;
+    }
+    .divider {
+      width: 48px; height: 3px;
+      background: var(--teal); margin-bottom: 2.5rem;
+    }
+
+    /* ── RESEARCH (signature card) ── */
+    .research-card {
+      background: var(--navy);
+      border-radius: 8px; padding: 2.5rem;
+      border-left: 4px solid var(--gold);
+      position: relative; overflow: hidden;
+    }
+    .research-card::after {
+      content: 'IF 5.2';
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      padding: 0.3rem 0.6rem; border-radius: 3px;
+      letter-spacing: 0.1em;
+    }
+    .research-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .research-card p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7; }
+    .research-metrics {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .r-metric { display: flex; flex-direction: column; }
+    .r-metric-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem; font-weight: 500; color: var(--teal2);
+    }
+    .r-metric-label {
+      font-size: 0.72rem; color: rgba(255,255,255,0.45);
+      letter-spacing: 0.05em;
+    }
+    .doi-link {
+      display: inline-block; margin-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--teal2);
+      text-decoration: none; letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(34,166,153,0.4);
+      padding-bottom: 1px; transition: border-color 0.2s;
+    }
+    .doi-link:hover { border-color: var(--teal2); }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+    .exp-card {
+      background: var(--off); border-radius: 6px; padding: 1.75rem 2rem;
+      border-top: 3px solid var(--teal);
+    }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .exp-role { font-weight: 600; font-size: 1rem; color: var(--navy); }
+    .exp-company { font-size: 0.85rem; color: var(--teal); font-weight: 500; }
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--muted); white-space: nowrap;
+    }
+    .exp-bullets { list-style: none; padding: 0; }
+    .exp-bullets li {
+      font-size: 0.88rem; color: var(--text);
+      padding: 0.35rem 0 0.35rem 1.1rem; position: relative;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .exp-bullets li:last-child { border-bottom: none; }
+    .exp-bullets li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--teal); font-size: 0.7rem; top: 0.45rem;
+    }
+    strong { color: var(--navy); }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .skill-group {
+      background: var(--off); border-radius: 6px; padding: 1.25rem 1.5rem;
+    }
+    .skill-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: var(--teal);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.75rem; font-weight: 500;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      background: var(--white); border: 1px solid rgba(26,127,122,0.25);
+      color: var(--navy); font-size: 0.75rem; padding: 0.25rem 0.6rem;
+      border-radius: 3px; font-weight: 500;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding-bottom: 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .edu-card:last-child { border-bottom: none; }
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--teal);
+      white-space: nowrap; padding-top: 0.2rem; min-width: 70px;
+    }
+    .edu-degree { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+    .edu-inst { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+    .edu-gpa {
+      display: inline-block; margin-top: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; background: var(--navy);
+      color: var(--gold); padding: 0.2rem 0.5rem; border-radius: 3px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--navy);
+      padding: 80px 2rem;
+    }
+    .contact-section .section-title { color: var(--white); }
+    .contact-section .section-eyebrow { color: var(--teal2); }
+    .contact-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.9rem 1.25rem; border-radius: 6px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .contact-item:hover { border-color: var(--teal2); background: rgba(34,166,153,0.08); }
+    .contact-icon { font-size: 1.1rem; }
+    .contact-text { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .hero { padding: 80px 1.25rem 50px; }
+      .hero-ticker { display: none; }
+      section { padding: 60px 1.25rem; }
+      .stats-bar { gap: 1.5rem; }
+      .research-card { padding: 1.5rem; }
+      .exp-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">GS // Finance</span>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-ticker">
+    <div class="rule"></div>
+    <div class="label">IJTMSS · VOL 4(2) · 2026</div>
+    <div class="rule"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">MBA Finance · Pune University · Immediate Joiner</p>
+    <h1>Girish<br/><span>Sarvadkar</span></h1>
+    <p class="hero-tagline">Aspiring Investment Banking Analyst specialising in DCF Valuation, Financial Modelling &amp; Equity Research — with a published AI-driven forecasting study and hands-on IB virtual experience.</p>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-num">9.67</span>
+        <span class="stat-label">MBA GPA</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">41%</span>
+        <span class="stat-label">Forecast Accuracy Gain</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Models: DCF / CCA / LBO</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">#3</span>
+        <span class="stat-label">Institute Rank</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="https://linkedin.com/in/girish-sarwadkar-656a19358" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <p class="section-eyebrow">Published · IJTMSS · IF 5.2</p>
+    <h2 class="section-title">Research &amp; Publications</h2>
+
+    <div class="research-card">
+      <h3>AI-Driven Financial Modelling for Sustainable Business Decision-Making</h3>
+      <p>Co-authored empirical study applying DCF scenario simulation, Linear Regression, and Z-Score Benchmarking to 10 years of Tata Motors audited financial data (FY2013–FY2022). Presented to 200+ academic and industry delegates at BVDU AKIMSS National Conference, March 2026.</p>
+
+      <div class="research-metrics">
+        <div class="r-metric">
+          <span class="r-metric-num">8.4%</span>
+          <span class="r-metric-label">AI Model MAPE</span>
+        </div>
+        <div class="r-metric">
+          <span class="r-metric-num">14.2%</span>
+          <span class="r-metric-label">Traditional MAPE</span>
+        </div>
+        <div class="r-metric">
+          <span class="r-metric-num">Rs.411.5</span>
+          <span class="r-metric-label">Base DCF → Matched Market</span>
+        </div>
+        <div class="r-metric">
+          <span class="r-metric-num">200+</span>
+          <span class="r-metric-label">Delegates</span>
+        </div>
+      </div>
+
+      <a class="doi-link" href="https://doi.org/10.5281/zenodo.20484900" target="_blank">
+        DOI: 10.5281/zenodo.20484900 · IJTMSS Vol. 4(2), 2026 ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--off); padding: 80px 2rem;">
+  <div class="section-inner">
+    <p class="section-eyebrow">Professional History</p>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Investment Banking Virtual Experience</div>
+            <div class="exp-company">J.P. Morgan · Forage · Remote</div>
+          </div>
+          <div class="exp-date">Mar – Apr 2025</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built <strong>DCF, CCA, and LBO models</strong> for 3–4 companies using WACC-based discounting, entry/exit multiples, and sensitivity tables across diverse industries.</li>
+          <li>Prepared <strong>client-ready valuation reports and investment memos</strong> translating DCF and CCA outputs into structured investment recommendations.</li>
+          <li>Constructed <strong>5-year revenue and EBITDA projections</strong>, stress-tested under 3 scenarios and validated against market comparables.</li>
+          <li>Analysed P&amp;L, Balance Sheet, and Cash Flow statements to identify <strong>key value drivers</strong> and synthesise equity research outputs.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">GST Compliance Intern</div>
+            <div class="exp-company">S.R. Kulkarni &amp; Associates · Solapur</div>
+          </div>
+          <div class="exp-date">Jun – Jul 2025</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Managed GST compliance across <strong>15+ client accounts</strong> with ratio analysis and compliance gap identification at <strong>95%+ accuracy</strong>.</li>
+          <li>Maintained audit-ready records, reconciliation statements, and variance reports in compliance with GST regulations.</li>
+          <li>Built <strong>Advanced Excel MIS dashboards</strong> automating financial tracking and KPI reporting, cutting reviewer turnaround from ~5 days to 4 days.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow">Technical Toolkit</p>
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Valuation &amp; Modelling</div>
+        <div class="skill-tags">
+          <span class="skill-tag">DCF Valuation</span>
+          <span class="skill-tag">CCA</span>
+          <span class="skill-tag">LBO Modelling</span>
+          <span class="skill-tag">3-Statement Model</span>
+          <span class="skill-tag">Scenario Analysis</span>
+          <span class="skill-tag">Sensitivity Tables</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Financial Analysis</div>
+        <div class="skill-tags">
+          <span class="skill-tag">FSA</span>
+          <span class="skill-tag">Ratio Analysis</span>
+          <span class="skill-tag">Variance Analysis</span>
+          <span class="skill-tag">Revenue Forecasting</span>
+          <span class="skill-tag">Capital Allocation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Advanced Excel</span>
+          <span class="skill-tag">Python (pandas)</span>
+          <span class="skill-tag">matplotlib</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">MIS Reporting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Strategy &amp; Markets</div>
+        <div class="skill-tags">
+          <span class="skill-tag">IB Advisory</span>
+          <span class="skill-tag">M&amp;A Due Diligence</span>
+          <span class="skill-tag">Capital Markets</span>
+          <span class="skill-tag">Equity Research</span>
+          <span class="skill-tag">GST Compliance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="background: var(--off); padding: 80px 2rem;">
+  <div class="section-inner">
+    <p class="section-eyebrow">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+
+    <div class="edu-list">
+      <div class="edu-card">
+        <div class="edu-year">2024 – 2026</div>
+        <div>
+          <div class="edu-degree">MBA · Finance &amp; Business Analytics</div>
+          <div class="edu-inst">Pune University · BVDU AKIMSS, Solapur</div>
+          <div class="edu-inst" style="margin-top:0.3rem; font-size:0.8rem;">Financial Management · Corporate Finance · Investment Analysis · Valuation · M&amp;A · Capital Markets</div>
+          <span class="edu-gpa">GPA 9.67 · Rank 3</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2021 – 2024</div>
+        <div>
+          <div class="edu-degree">B.Com · Accountancy</div>
+          <div class="edu-inst">Solapur University</div>
+          <div class="edu-inst" style="margin-top:0.3rem; font-size:0.8rem;">Financial Statement Analysis · Cost Accounting · Taxation · Auditing · Business Law</div>
+          <span class="edu-gpa">GPA 8.65</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">Open to Opportunities</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:2rem; max-width:480px;">
+      Immediate joiner · Open to relocation across India · Targeting FP&amp;A, Equity Research, Investment Banking, and Capital Markets roles.
+    </p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:sarwadkargirish@gmail.com">
+        <span class="contact-icon">✉</span>
+        <span class="contact-text">sarwadkargirish@gmail.com</span>
+      </a>
+      <a class="contact-item" href="tel:+918600867434">
+        <span class="contact-icon">☎</span>
+        <span class="contact-text">+91 86008 67434</span>
+      </a>
+      <a class="contact-item" href="https://linkedin.com/in/girish-sarwadkar-656a19358" target="_blank">
+        <span class="contact-icon">in</span>
+        <span class="contact-text">linkedin.com/in/girish-sarwadkar</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>GIRISH SARVADKAR · MBA FINANCE · SOLAPUR, MAHARASHTRA · OPEN TO RELOCATION</p>
+</footer>
+
+</body>
+</html>
